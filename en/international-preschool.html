@@ -40,6 +40,16 @@
   <link href="css/dewford-page-layouts.css" rel="stylesheet" />
   <link href="css/dewford-common-chrome.css" rel="stylesheet">
   <link href="css/dewford-image-viewer.css" rel="stylesheet">
+  <style>
+    /* This English page keeps the photo beside the longer introduction. */
+    @media (min-width: 992px) {
+      html body.dewford-layout-international-preschool .page-wrapper { overflow: clip; }
+      html body.dewford-layout-international-preschool #main-content .about-section > .auto-container > .row { align-items: stretch; }
+      html body.dewford-layout-international-preschool #main-content .about-section .content-column > .inner-column { position: static; }
+      html body.dewford-layout-international-preschool #main-content .about-section .image-column { align-self: stretch; }
+      html body.dewford-layout-international-preschool #main-content .about-section .image-column > .inner-column { position: sticky; top: 120px; }
+    }
+  </style>
 </head>
 
 <body class="dewford-subpage dewford-polished-page dewford-layout-international-preschool">
@@ -137,7 +147,7 @@
         <div class="auto-container dewford-section-heading">
           <div class="sec-title-style-three">
             <h6 class="sub-title"><i aria-hidden="true" class="fa-light fa-seedling"></i> LEARNING JOURNEY</h6>
-            <h2 class="title">Building Strong Foundations for Primary School</h2>
+            <h2 class="title">Building Strong Foundations <br />for Primary School</h2>
           </div>
         </div>
         <div class="outer-box" data-background="images/photo/ip_sst-01-uniform.png">
