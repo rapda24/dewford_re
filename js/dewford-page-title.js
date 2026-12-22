@@ -30,7 +30,7 @@
   };
   // English-site hero copy starts with the Korean original; edit independently of pagesKo.
   const pagesEn = {
-    'why-dewford.html':['Why DEWFORD','영어로 생각하고 표현하는 아이로, DEWFORD와 함께 배움의 가능성을 넓혀갑니다.'],
+    'why-dewford.html':['Why DEWFORD','From thinking in English to expressing with confidence, Dewford opens up new possibilities for learning.'],
     'educational-philosophy.html':['Vision & Mission','Growing into Independent Thinkers and Lifelong Learners'],
     'rolling-enrollment.html':['Rolling Admissions','We welcome new students throughout the year. Our admissions process is personalized to each child’s needs and readiness.'],
     'admissions-inquiry.html':['Apply Now','Let’s talk about the right program and admissions options for your child.'],
