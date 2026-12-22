@@ -229,6 +229,33 @@
   </div></div>
  </div><div class="footer-bottom"><div class="copyright"><span>© 2026 DEWFORD INTERNATIONAL COLLEGE. All rights reserved.</span><a class="dewford-footer-login" href="/admin-login.html" aria-label="Admin login" title="Admin login"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5M4 12h11m-4-4 4 4-4 4"/></svg></a></div><div class="dewford-footer-registration"><span data-dewford-info="academyName">DEWFORD INTERNATIONAL COLLEGE</span><span data-dewford-info="registration">Academy Registration No. 3355</span></div></div></div></div>
 </footer>`;
+  // Shared navigation and floating controls have English copy on English pages.
+  if (location.pathname.startsWith('/en/')) {
+    const translations = {
+    "DEWFORD INTERNATIONAL COLLEGE 홈": "DEWFORD INTERNATIONAL COLLEGE home",
+    "주 메뉴": "Main navigation",
+    "전체 메뉴 열기": "Open menu",
+    "전체 메뉴 닫기": "Close menu",
+    "전체 메뉴": "Main menu",
+    "하위 메뉴": "submenu",
+    "영어로 생각하고 표현하는 아이로.": "Learning to think and express ideas in English.",
+    "DEWFORD에서": "At DEWFORD,",
+    "배움의 가능성을 넓혀갑니다.": "we open up new possibilities for learning.",
+    "함께 책을 읽는 아버지와 아이": "A father and child reading together",
+    "빠른 안내": "Quick links",
+    "카카오톡 채팅 상담 (새 창)": "KakaoTalk chat (opens in a new tab)",
+    "카카오톡 채팅 상담": "KakaoTalk chat",
+    "네이버 톡톡 상담 (새 창)": "Naver TalkTalk chat (opens in a new tab)",
+    "네이버 톡톡 상담": "Naver TalkTalk chat",
+    "맨 위로": "Back to top",
+    "Calander": "Calendar"
+};
+    for (const component of ['header', 'floating']) {
+      for (const [source, translation] of Object.entries(translations)) {
+        components[component] = components[component].replaceAll(source, translation);
+      }
+    }
+  }
   document.querySelectorAll('[data-dewford-component]').forEach(placeholder => {
     const component = placeholder.dataset.dewfordComponent;
     const markup = component === 'inquiry' && location.pathname.startsWith('/en/')
@@ -254,7 +281,7 @@
       link.lang = language;
       link.hreflang = language;
       link.href = path + location.search + location.hash;
-      link.setAttribute('aria-label', language === 'ko' ? '한국어 사이트' : 'English website');
+      link.setAttribute('aria-label', language === 'ko' ? 'Korean website' : 'English website');
       if (language === 'en') link.setAttribute('aria-current', 'page');
       switcher.append(link);
     }

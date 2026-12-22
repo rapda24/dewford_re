@@ -1,5 +1,7 @@
 /* Both the home preview and event.html read the same published events JSON. */
 (() => {
+  const isEnglish = location.pathname.startsWith('/en/');
+  const copy = (ko, en) => isEnglish ? en : ko;
   const list = document.querySelector('[data-event-list]');
   if (!list) return;
   const home = list.dataset.eventList === 'home';
@@ -20,7 +22,7 @@
     if (home) list.parentElement.swiper?.destroy(true, true);
     const box = element('div', 'dewford-events-status', message);
     if (home) {
-      const link = element('a', '', '이벤트 게시판 보기 ↗');
+      const link = element('a', '', copy("이벤트 게시판 보기 ↗", "View All Events \u2197"));
       link.href = 'event.html'; box.append(link);
     }
     list.replaceChildren(box);
@@ -41,12 +43,12 @@
     const id = !home && new URLSearchParams(location.search).get('id');
     if (id) {
       const post = posts.find(post => post.id === id);
-      if (!post) { showStatus('게시물을 찾을 수 없습니다.'); return; }
+      if (!post) { showStatus(copy("게시물을 찾을 수 없습니다.", "This post could not be found.")); return; }
       list.hidden = true; list.style.display = 'none';
       const detail = document.querySelector('[data-event-detail]');
       detail.replaceChildren();
       detail.hidden = false; detail.className = 'dewford-event-detail';
-      const back = element('a', 'dewford-text-link', '← 전체 소식'); back.href = 'event.html';
+      const back = element('a', 'dewford-text-link', copy("← 전체 소식", "\u2190 All News")); back.href = 'event.html';
       detail.append(back, element('h2', '', post.title), element(post.date ? 'time' : 'span', '', post.date || ''));
       const url = imageURL(post.image);
       if (url) { const image = element('img'); image.src = url; image.alt = post.title; detail.append(image); }
@@ -54,7 +56,7 @@
       document.title = post.title + ' | DEWFORD';
       return;
     }
-    if (!posts.length) { showStatus('새로운 소식을 준비하고 있습니다.'); return; }
+    if (!posts.length) { showStatus(copy("새로운 소식을 준비하고 있습니다.", "More news is on the way.")); return; }
     if(home)list.parentElement.swiper?.destroy(true,true);
     list.replaceChildren();
     if (home && list.dataset.eventLayout === 'team-two') {
@@ -108,7 +110,7 @@
           const title = element('h4', 'title');
           const link = element('a', '', post.title); link.href = href; title.append(link); return title;
         };
-        const excerpt = post.excerpt || '아이들의 배움과 성장이 담긴 이야기를 만나보세요.';
+        const excerpt = post.excerpt || copy("아이들의 배움과 성장이 담긴 이야기를 만나보세요.", "Discover stories of children learning and growing.");
         const content = element('div', 'content');
         content.append(heading(), element('div', 'text', excerpt));
         const overlay = element('div', 'overlay-content');
@@ -123,7 +125,7 @@
         const box = element('div', 'btn-box');
         const more = element('a', 'theme-btn btn-style-two'); more.href = href;
         const arrow = element('i', 'icon fa-light fa-arrow-right'); arrow.setAttribute('aria-hidden', 'true');
-        more.append(element('span', 'btn-title', '이벤트 자세히 보기'), arrow); box.append(more); overlay.append(box);
+        more.append(element('span', 'btn-title', copy("이벤트 자세히 보기", "View Event")), arrow); box.append(more); overlay.append(box);
         inner.append(content, overlay); card.append(inner); slide.append(card); list.append(slide);
         continue;
       }
@@ -140,7 +142,7 @@
         content.append(element(post.date ? 'time' : 'span', 'dr-news-meta', post.date || 'DEWFORD'));
         const title = element('h3'); const link = element('a', '', post.title); link.href = href; title.append(link);
         content.append(title, element('p', '', post.excerpt || ''));
-        const more = element('a', 'dr-link', '자세히 보기'); more.href = href;
+        const more = element('a', 'dr-link', copy("자세히 보기", "Read More")); more.href = href;
         const arrow = element('i', '', '↗'); arrow.setAttribute('aria-hidden', 'true'); more.append(arrow); content.append(more);
         card.append(photo, content); list.append(card);
         continue;
@@ -157,7 +159,7 @@
       if (home) overlay.append(heading());
       overlay.append(element('p', 'text', post.excerpt || ''));
       const more = element('a', 'theme-btn btn-style-two dewford-event-button');
-      more.append(element('span', 'btn-title', '자세히 보기'));
+      more.append(element('span', 'btn-title', copy("자세히 보기", "Read More")));
       const arrow = element('i', 'icon fa-light fa-arrow-right');
       arrow.setAttribute('aria-hidden', 'true');
       more.append(arrow); more.href = href; overlay.append(more);
@@ -198,7 +200,7 @@
       });
     }
   } catch (error) {
-    showStatus(error.status === 404 ? '새로운 소식을 준비하고 있습니다.' : '소식을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.');
+    showStatus(error.status === 404 ? copy("새로운 소식을 준비하고 있습니다.", "More news is on the way.") : copy("소식을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.", "Unable to load news. Please try again later."));
   }
   }
   render();window.addEventListener('dewford:content-changed',event=>{if(event.detail?.board==='events')render();});

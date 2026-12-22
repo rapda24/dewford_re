@@ -1,5 +1,7 @@
 /* Template news grid/details backed by the shared Cloudflare events feed. */
 (() => {
+  const isEnglish = location.pathname.startsWith('/en/');
+  const copy = (ko, en) => isEnglish ? en : ko;
   const list = document.querySelector('[data-event-list="board"]');
   const detail = document.querySelector('[data-news-detail]');
   if (!list && !detail) return;
@@ -34,7 +36,7 @@
       if (query) posts = posts.filter(post => [post.title,post.excerpt].join(' ').toLowerCase().includes(query));
       observer?.disconnect();if(pendingFrame)cancelAnimationFrame(pendingFrame);sentinel?.remove();
       list.replaceChildren();
-      if (!posts.length) list.textContent = '새로운 소식을 준비하고 있습니다.';
+      if (!posts.length) list.textContent = copy("새로운 소식을 준비하고 있습니다.", "More news is on the way.");
       const makeCard = post => {
         const card = node('div', 'news-block-four col-lg-4 col-md-6');
         const block = node('div', 'inner-block');
@@ -57,8 +59,8 @@
           inner.append(title,excerpt);
           content.append(inner);
         }
-        const more = link(post,'read-more','자세히 보기 '); const arrow = node('i','icon fa fa-solid fa-arrow-right'); arrow.setAttribute('aria-hidden','true'); more.append(arrow);
-        more.setAttribute('aria-label', post.title + ' 자세히 보기');
+        const more = link(post,'read-more',copy("자세히 보기 ", "Read More ")); const arrow = node('i','icon fa fa-solid fa-arrow-right'); arrow.setAttribute('aria-hidden','true'); more.append(arrow);
+        more.setAttribute('aria-label', post.title + copy(" 자세히 보기", " \u2014 Read More"));
         content.append(more);
         block.append(imageBox,content); card.append(block); return card;
       };
@@ -67,7 +69,7 @@
       const append=count=>{const end=Math.min(posts.length,shown+count);for(;shown<end;shown++)list.append(makeCard(posts[shown]));visibleCount=shown;if(sentinel)sentinel.hidden=shown>=posts.length;};
       append(Math.max(9,visibleCount));
       if(shown<posts.length){
-        sentinel=node('div','dewford-event-load-more');const more=node('button','','더 보기');more.type='button';sentinel.append(more);list.after(sentinel);
+        sentinel=node('div','dewford-event-load-more');const more=node('button','',copy("더 보기", "Load More"));more.type='button';sentinel.append(more);list.after(sentinel);
         const target=sentinel;
         const nextRow=()=>{if(target!==sentinel||shown>=posts.length)return;append(columns());if(shown>=posts.length){observer?.disconnect();return;}pendingFrame=requestAnimationFrame(()=>{const r=target.getBoundingClientRect();if(r.top<innerHeight+200&&r.bottom>0)nextRow();});};
         more.addEventListener('click',nextRow);
@@ -81,16 +83,16 @@
     detail.querySelector('[data-detail-image]').querySelectorAll(':scope > img, :scope > .dewford-article-image-trigger').forEach(el=>el.remove());
     for(const target of ['[data-detail-meta]','[data-detail-body]','[data-detail-neighbors]','[data-detail-related]'])detail.querySelector(target).replaceChildren();
     detail.querySelectorAll('.dewford-event-gallery').forEach(el=>el.remove());
-    if (!post) { title.textContent = '게시물을 찾을 수 없습니다.'; detail.querySelector('.sidebar').hidden = true; return; }
+    if (!post) { title.textContent = copy("게시물을 찾을 수 없습니다.", "This post could not be found."); detail.querySelector('.sidebar').hidden = true; return; }
     detail.querySelector('.sidebar').hidden=false;
     title.textContent = post.title; document.title = post.title + ' | Dewford';
     const badge = detail.querySelector('[data-detail-date]');
     if (badge) {
       const date = /^(\d{4})-(\d{2})-(\d{2})(?:$|T)/.exec(post.date || '');
       badge.hidden = false;
-      badge.querySelector('.day').textContent = date ? date[3] : '날짜';
-      badge.querySelector('.month').textContent = date ? Number(date[2]) + '월' : '미등록';
-      badge.setAttribute('aria-label', date ? `${date[1]}년 ${Number(date[2])}월 ${Number(date[3])}일` : '날짜 미등록');
+      badge.querySelector('.day').textContent = date ? date[3] : copy("날짜", "Date");
+      badge.querySelector('.month').textContent = date ? (isEnglish ? new Intl.DateTimeFormat('en-US', {month:'short'}).format(new Date(Number(date[1]), Number(date[2])-1, Number(date[3]))) : Number(date[2]) + '월') : copy("미등록", "Not set");
+      badge.setAttribute('aria-label', date ? (isEnglish ? new Intl.DateTimeFormat('en-US', {year:'numeric',month:'long',day:'numeric'}).format(new Date(Number(date[1]),Number(date[2])-1,Number(date[3]))) : `${date[1]}년 ${Number(date[2])}월 ${Number(date[3])}일`) : copy("날짜 미등록", "Date not set"));
     }
     const img = photo(post); if (img) { img.loading = 'eager'; detail.querySelector('[data-detail-image]').prepend(imageTrigger(img)); }
     const meta = detail.querySelector('[data-detail-meta]');
@@ -104,11 +106,11 @@
     }
     if (gallery.childElementCount) detail.querySelector('[data-detail-body]').after(gallery);
     const index = posts.indexOf(post); const neighbors = detail.querySelector('[data-detail-neighbors]');
-    const navigation=[{item:posts[index-1],label:'이전 글',icon:'fa-chevron-left'},{href:'event.html',label:'목록',icon:'fa-list'},{item:posts[index+1],label:'다음 글',icon:'fa-chevron-right'}];
+    const navigation=[{item:posts[index-1],label:copy("이전 글", "Previous Post"),icon:'fa-chevron-left'},{href:'event.html',label:copy("목록", "All News"),icon:'fa-list'},{item:posts[index+1],label:copy("다음 글", "Next Post"),icon:'fa-chevron-right'}];
     navigation.forEach(({item,href,label,icon})=>{
       const button=node(item||href?'a':'span','dewford-detail-nav-button');
       if(item)button.href='detail.html?id='+encodeURIComponent(item.id);else if(href)button.href=href;else button.setAttribute('aria-disabled','true');
-      const symbol=node('i','fas '+icon);symbol.setAttribute('aria-hidden','true');const text=node('span','',label);button.append(...(label==='다음 글'?[text,symbol]:[symbol,text]));neighbors.append(button);
+      const symbol=node('i','fas '+icon);symbol.setAttribute('aria-hidden','true');const text=node('span','',label);button.append(...(label===copy("다음 글", "Next Post")?[text,symbol]:[symbol,text]));neighbors.append(button);
     });
     const related = detail.querySelector('[data-detail-related]');
     posts.filter(p => p.id !== id).slice(0,3).forEach(item => {
@@ -117,11 +119,11 @@
       const content=node('div','sidebar__post-content');const heading=node('h3');heading.append(link(item));content.append(heading);li.append(image,content);related.append(li);
     });
   } catch {
-    const message = '소식을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.';
+    const message = copy("소식을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.", "Unable to load news. Please try again later.");
     if (list) list.textContent = message;
     if (detail) detail.querySelector('[data-detail-title]').textContent = message;
   }
   }
-  function imageTrigger(img){const wrapper=node('span','dewford-article-image-trigger');wrapper.append(img);img.dataset.dewfordArticleImage='';img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-haspopup','dialog');img.setAttribute('aria-label',(img.alt||'게시글 이미지')+' 크게 보기');return wrapper;}
+  function imageTrigger(img){const wrapper=node('span','dewford-article-image-trigger');wrapper.append(img);img.dataset.dewfordArticleImage='';img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-haspopup','dialog');img.setAttribute('aria-label',(img.alt||copy("게시글 이미지", "Post image"))+copy(" 크게 보기", " \u2014 Enlarge image"));return wrapper;}
   render();window.addEventListener('dewford:content-changed',event=>{if(event.detail?.board==='events')render();});
 })();
