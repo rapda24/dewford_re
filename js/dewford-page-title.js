@@ -36,11 +36,11 @@
     'admissions-inquiry.html':['Apply Now','Let’s talk about the right program and admissions options for your child.'],
     'international-preschool.html':['International Early Learning Program','Where Curiosity Blossoms and Learning Begins.'],
     'elementary-international.html':['International Primary Program','DEWFORD International Primary Program: Beyond Learning English. Thinking Deeper. Writing with Purpose.'],
-    'elementary-esl.html':['Primary ESL Program','DEWFORD 초등 어학반: 영어의 기본기를 탄탄하게, 다음 단계의 학습으로'],
-    'preschool-calendar.html':['Early Learning Calendar','아이들의 배움과 다양한 경험으로 채워지는 유치부 일정을 확인하세요.'],
-    'elementary-calendar.html':['Primary Learning Calander','초등 과정의 학습과 활동 일정을 확인하세요.'],
-    'event.html':['DEWFORD EVENTS','듀포드의 특별한 순간'],
-    'detail.html':['DEWFORD EVENTS','듀포드의 특별한 순간'],
+    'elementary-esl.html':['Primary ESL Program','DEWFORD Primary ESL Program: Strong English Foundations for the Next Step in Learning.'],
+    'preschool-calendar.html':['Early Learning Calendar','Explore our early learning calendar, filled with opportunities to learn, discover, and grow.'],
+    'elementary-calendar.html':['Primary Learning Calendar','Explore the learning and activities planned for our primary programs.'],
+    'event.html':['DEWFORD EVENTS','Special Moments at DEWFORD'],
+    'detail.html':['DEWFORD EVENTS','Special Moments at DEWFORD'],
     'contact.html':['Contact','Discover a World of Possibilities for Your Child at DEWFORD, in the Heart of Yongsan, Itaewon.']
   };
   // English-site introductions; edit independently of introductionsKo.

@@ -48,7 +48,7 @@ import {startOf,endOf,occursOn,weekSegments} from './dewford-calendar-ranges.js'
  }
  function render(focus=false){
   heading.textContent=isEnglish?new Intl.DateTimeFormat(locale,{year:'numeric',month:'long'}).format(displayed):`${displayed.getFullYear()}년 ${displayed.getMonth()+1}월`;
-  picker.value=`${displayed.getFullYear()}-${String(displayed.getMonth()+1).padStart(2,'0')}`;
+  picker.value=`${displayed.getFullYear()}${isEnglish?'.':'-'}${String(displayed.getMonth()+1).padStart(2,'0')}`;
   grid.replaceChildren();const first=new Date(displayed.getFullYear(),displayed.getMonth(),1-displayed.getDay());
   for(let weekIndex=0;weekIndex<6;weekIndex++){
    const week=document.createElement('div');week.className='dewford-calendar-week';
@@ -93,7 +93,7 @@ import {startOf,endOf,occursOn,weekSegments} from './dewford-calendar-ranges.js'
  root.querySelector('[data-calendar-prev]').addEventListener('click',()=>moveMonth(-1));
  root.querySelector('[data-calendar-next]').addEventListener('click',()=>moveMonth(1));
  root.querySelector('[data-calendar-today]').addEventListener('click',()=>{selected=new Date(today);displayed=new Date(today.getFullYear(),today.getMonth(),1);render();});
- picker.addEventListener('change',()=>{if(!/^\d{4}-\d{2}$/.test(picker.value))return;const [year,month]=picker.value.split('-').map(Number);displayed=new Date(year,month-1,1);selected=new Date(displayed);render();});
+ picker.addEventListener('change',()=>{const value=isEnglish?picker.value.trim().replace('.', '-'):picker.value;if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(value)){if(isEnglish)render();return;}const [year,month]=value.split('-').map(Number);displayed=new Date(year,month-1,1);selected=new Date(displayed);render();});
  render();
  const loadEvents=()=> (async()=>{try {const result=await DewfordAPI.content('calendar');if(result.data && Array.isArray(result.data[root.dataset.dewfordCalendar]))return result.data;}catch{}const response=await fetch('js/data/dewford-calendar.json');if(!response.ok)throw Error('calendar');return response.json();})().then(data=>{events=(data[root.dataset.dewfordCalendar]||[]).filter(e=>typeof startOf(e)==='string'&&typeof e.title==='string'&&(e.sites||['ko']).includes(isEnglish?'en':'ko'));render();}).catch(()=>{root.querySelector('[data-calendar-notice]').textContent=isEnglish?'Unable to load calendar events. Please contact the school office for school dates.':'일정 데이터를 불러오지 못했습니다. 학사 일정은 행정실로 문의해 주세요.';});
  loadEvents();window.addEventListener('dewford:content-changed',loadEvents);
